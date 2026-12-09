@@ -4,7 +4,7 @@
 #N canvas 0 0 450 250 (subpatch) 0;
 #X array array1 100 float 2;
 #X coords 0 1 100 -1 1502 600 1;
-#X restore -1 -599 graph;
+#X restore -1 -526 graph;
 #X obj 299 319 readsf~ 2;
 #X obj 299 439 *~ 0.7;
 #X obj 359 439 *~ 0.7;
@@ -112,7 +112,7 @@
 #N canvas 0 0 450 250 (subpatch) 0;
 #X array array2 100 float 2;
 #X coords 0 1 100 -1 1502 602 1;
-#X restore -1 -1351 graph;
+#X restore -1 -1151 graph;
 #X obj 59 1759 cube;
 #X obj 377 699 vsl 17 128 0 127 0 0 empty empty empty 0 -9 0 10 #191919 #e1e1e1 #e1e1e1 0 1;
 #X obj 435 798 * 25;

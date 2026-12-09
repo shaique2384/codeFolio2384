@@ -1,97 +1,120 @@
-# `soloing_Shaique_gpt_model`
+# `soloingShaique_gpt_model_UPDATED`
 
-An end-to-end audio-to-MIDI feature extraction and GPT-style sequence modeling pipeline for expressive solo guitar improvisation.
+An end-to-end audio-to-MIDI feature extraction, run-length tokenized GPT sequence modeling, and live REAPER DAW call-and-response improvisation pipeline in the key of **C** at **120 BPM**.
 
-> **Datasets, Feature JSONs & Trained Weights (Cloudflare R2)**  
-> Because frame-level feature JSONs and model checkpoints exceed GitHub's file size limits, processed artifacts are served via Cloudflare R2 (`soloingshaique-files`) through a Cloudflare Worker proxy (`https://soloingshaique-files.shaique2384.workers.dev/<object_name>`) with `Last-Modified` and `ETag` headers stripped and `Content-Disposition: attachment` set on responses.  
-> **Privacy Note:** Raw 48 kHz audio stems (`train.wav` and `val.wav`) are **not** hosted on R2 or included in public downloads to protect underlying recordings and royalty rights.
-
----
-
-## Project Overview
-
-This sub-repository contains the Python scripts and Jupyter notebooks used to extract symbolic and expressive performance features from solo guitar audio and train autoregressive transformer models in two stages:
-
-1. **Audio-to-MIDI Feature Extraction (`solo_stem_to_midi_quantized&unquantized_1...`)**
-   - Processes **48 kHz mono** solo stems (isolated via Demucs, centered in the key of **C**, aligned around a **120 BPM** grid, filtered with ~70 Hz high-pass / 15 kHz low-pass, manually cleaned/crossfaded, and limited at a `-3 dB` ceiling).
-   - Extracts frame-by-frame fundamental frequency (`freq_hz`, continuous `midi_float`, nearest `midi_note`) via **Wiener–Khinchin autocorrelation** with parabolic peak interpolation, alongside spectral band amplitude (`pitch_db` mapped to `0–127` `amp_128`) at a **10 ms hop** (`40 ms` Hann window).
-   - Outputs both **120 BPM grid-quantized** and **unquantized** JSON streams (`train` ~1 hour / `val` ~5 minutes) so metrical structure and expressive micro-timing can be modeled separately.
-
-2. **Stage 1 — Quantized Melody Generator (`train_melody_generator_from_quantized_midi...`)**
-   - Trains a GPT-style autoregressive transformer on the 120 BPM grid-quantized pitch/amplitude sequences to learn phrasing, contour, and tonal structure in C.
-   - Includes inference/export scripts (`trained_melody_generator_from_quantized_m...`, `export_melody_generator_tokens.py`) to generate and export symbolic token sequences.
-
-3. **Stage 2 — Expressive Unquantization Model (`train_unquantized_from_quantized...`)**
-   - Trains a second sequence model (`train_unquantized_from_quantized.py` / `.ipynb`) that maps quantized grid sequences to unquantized timing and dynamic nuances—restoring micro-timing feel, articulation, and expressive velocity contours.
-   - Includes inference/export scripts (`trained_unquantized_from_quantized.py`, `export_unquantize_from_quantize_tokens.py`) for generating humanized performance tokens.
+> **Model Weights, Feature JSONs & MIDI Artifacts (Google Drive)**  
+> Because large feature JSONs (`train.json`, `val.json`) and trained model checkpoints (`solo_bot_c_8m_2buf_v2.pt`, ~364 MB) exceed GitHub's file size limits, all datasets, logs, and weights are hosted in the shared Google Drive folder:  
+> **[Download Artifacts from Google Drive](https://drive.google.com/drive/folders/1Bql5U7FHLZCbUVh6wDdh0LZ1XJRRoKCa?usp=sharing)**  
+>
+> **Privacy Note:** Raw 48 kHz audio stems (`train.wav` and `val.wav`) are **not** hosted publicly to protect underlying recordings and royalty rights.
 
 ---
 
-## Repository Structure
+## **Project Overview**
+
+This repository implements a real-time **16-measure trading cycle** (`8m` Human Solo → `6m` Analysis + `2m` Compute Buffer → `8m` Model Playback) at **120 BPM** in **4/4 time**:
+
+1. **Audio-to-MIDI Feature Extraction (`solo_stem_to_midi_quantizedORunquantized_120BPM.py`)**
+   - Processes **48 kHz mono** solo guitar stems (isolated via Demucs, centered in **C**, aligned to a **120 BPM** grid, band-limited ~70 Hz–15 kHz, and normalized to `-3 dB`).
+   - Extracts fundamental frequency (`freq_hz`, continuous `midi_float`, quantized `midi_note`) via **Wiener–Khinchin autocorrelation** with parabolic peak interpolation alongside spectral amplitude (`0–127` `amp_128`).
+   - Produces quantized and unquantized JSON streams (`train.json`, `train_raw.json`, `val.json`, `val_raw.json`) and MIDI references (`train.midi`, `val.midi`).
+
+2. **Melody Transformer (`train_melody_generator_from_quantized_midi.py` — `sdpa_dur_v2`)**
+   - **Architecture:** 10-layer, 8-head, 512-dim pre-norm GPT decoder (`block_size=128`, `vocab_size=237`) using fused QKV projections and vectorized `F.scaled_dot_product_attention(..., is_causal=True)` with `bfloat16`/`float16` AMP.
+   - **Run-Length Structured Vocabulary:** Encodes consecutive identical `(pitch, velocity)` frames into `PITCH_0..127`, `DUR_1..32`, and `VEL_0..124` (step 4), alongside `REST_1..32` and trading-phase markers (`KEY_C`, `SOLO_8M_*`, `ANALYSIS_6M_*`, `BUF_2M_*`, `PLAYBACK_8M_*`, `BAR_*`).
+
+3. **Live REAPER Call-and-Response Trading (`live_solo_watcher.py` + `reaper_trading_trigger.py`)**
+   - **Measures 1–6 (`0..24` beats):** REAPER captures recorded MIDI notes from **Track 1** into `live_solo_seed.json`.
+   - **Measure 7.1.00 (`24.0` beats):** `reaper_trading_trigger.py` writes `live_trade_trigger.json`, giving `live_solo_watcher.py` a **2-measure (4.0s) compute buffer** to generate the response and export `live_response_out.mid`.
+   - **Measure 9.1.00 (`32.0` beats):** REAPER verifies the `(cycle, trigger_timestamp)` handshake, inserts `live_response_out.mid` onto **Track 2**, clamps length to 8 measures (`16.0s`), and plays back the response.
+
+---
+
+## **Repository Structure**
 
 | File | Role |
 | :--- | :--- |
-| `solo_stem_to_midi_quantized&unquantized_1...` | 48 kHz mono WAV $\rightarrow$ quantized & unquantized MIDI/amplitude JSON feature extractor (`NumPy`, `SciPy`, `SoundFile`) |
-| `train_melody_generator_from_quantized_midi.*` | Training script & notebook for Stage 1 (120 BPM grid-quantized melody GPT) |
-| `trained_melody_generator_from_quantized_m...` | Inference & generation script using the trained Stage 1 checkpoint |
-| `export_melody_generator_tokens.py` | Tokenizes and exports generated Stage 1 quantized sequences |
-| `train_unquantized_from_quantized.*` | Training script & notebook for Stage 2 (quantized $\rightarrow$ unquantized expressive timing/dynamics model) |
-| `trained_unquantized_from_quantized.py` | Inference script for generating expressive unquantized output from quantized inputs |
-| `export_unquantize_from_quantize_tokens.py` | Exports final unquantized performance tokens for downstream playback/synthesis |
-| `json_to_midi.py` | Converts JSON note/frame predictions into standard `.mid` files |
-| `live_solo_watcher.py` | Live inference watcher for real-time solo response generation |
-| `reaper_trading_trigger.py` | REAPER DAW integration trigger for automated call-and-response trading |
-| `hello.py` | Environment / quick sanity check script |
+| `README.md` | Project documentation, 16m trading architecture, and Google Drive artifact links |
+| `solo_stem_to_midi_quantizedORunquantized_120BPM.py` | 48 kHz mono WAV → quantized & unquantized MIDI/amplitude JSON feature extractor |
+| `train_melody_generator_from_quantized_midi.py` | Stage 1 GPT trainer (`sdpa_dur_v2`, Flash SDPA, cosine LR + warmup, atomic checkpoints) |
+| `export_melody_generator_tokens.py` | Exports `train.json` / `val.json` frame streams into space-separated `.txt` token files |
+| `trained_melody_generator_from_quantized_midi.py` | Resident GPU inference engine (`MelodyGeneratorEngine`) & CLI generator |
+| `live_solo_watcher.py` | Background GPU watcher converting `live_trade_trigger.json` → `live_melody_out.json` & `live_response_out.mid` |
+| `reaper_trading_trigger.py` | REAPER ReaScript capturing Track 1 MIDI solo notes (bars 1–6) and inserting Track 2 responses (bar 9) |
+| `json_to_midi.py` | Converts quantized/unquantized JSON note & frame grids into `.mid` files |
+| `val_midi_to_json.py` | Converts validation `.midi` data into JSON format |
+| `val_json_to_midi.py` | Converts validation `.json` data back into `.midi` format |
+| `train.midi` / `val.midi` | Training and validation MIDI reference files |
+| `train_session_100k.txt` | Training loss & throughput log from the 100k-step training session |
 
 ---
 
-## Quickstart
+## **Quickstart**
 
-1. **Download the checkpoints and datasets** via `curl` (or the direct links below) into your local working directory:
-   ```bash
-   curl -fsSL "https://soloingshaique-files.shaique2384.workers.dev/solo_bot_c_8m_2buf.pt" -o solo_bot_c_8m_2buf.pt
-   curl -fsSL "https://soloingshaique-files.shaique2384.workers.dev/unquantizer_c_8m_2buf.pt" -o unquantizer_c_8m_2buf.pt
-   curl -fsSL "https://soloingshaique-files.shaique2384.workers.dev/val.json" -o val.json
-   ```
+### 1. Environment & Artifacts
+1. Install Python dependencies:
+    ```bash
+    pip install numpy scipy soundfile torch
+    ```
+2. Download `solo_bot_c_8m_2buf_v2.pt` (and `train.json` / `val.json` if training or evaluating) from the Google Drive Folder into the local working directory.
 
-2. **Install dependencies:**
-   ```bash
-   pip install numpy scipy soundfile torch
-   ```
+## **Training & Token Export**
+   - Train from scratch or resume:
+      ```bash
+      PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True python train_melody_generator_from_quantized_midi.py \
+        -train_tokens train.json \
+        -val_tokens val.json \
+        -ckpt solo_bot_c_8m_2buf_v2.pt \
+        -batch_size 64 \
+        -block_size 128 \
+        -max_iters 100000 \
+        -max_hours 6.0 \
+        -warmup_steps 1000 \
+        -eval_every 1000 \
+        -save_every 2500
+      ```
+   - Export `.txt` token streams (optional):
+      ```bash
+      python export_melody_generator_tokens.py -train_json train.json -val_json val.json
+      ```
 
----
+## **Offline Generation Test**
 
-## Model Checkpoints, Datasets & Artifacts
+```bash
+python trained_melody_generator_from_quantized_midi.py \
+  -ckpt solo_bot_c_8m_2buf_v2.pt \
+  -in_json val.json \
+  -out_json generated_melody_q.json \
+  --scale-vel-127
+```
 
-### Core Checkpoints
-- **Solo Bot Checkpoint (`solo_bot_c_8m_2buf.pt`):** [Download](https://soloingshaique-files.shaique2384.workers.dev/solo_bot_c_8m_2buf.pt)
-- **Unquantizer Checkpoint (`unquantizer_c_8m_2buf.pt`):** [Download](https://soloingshaique-files.shaique2384.workers.dev/unquantizer_c_8m_2buf.pt)
+## **Live REAPER Trading Setup**
 
-### Datasets & Token Files
-- **JSON Splits:**
-  - `train.json`: [Download](https://soloingshaique-files.shaique2384.workers.dev/train.json)
-  - `unquantized_train.json`: [Download](https://soloingshaique-files.shaique2384.workers.dev/unquantized_train.json)
-  - `val.json`: [Download](https://soloingshaique-files.shaique2384.workers.dev/val.json)
-  - `val_nonsilent.json`: [Download](https://soloingshaique-files.shaique2384.workers.dev/val_nonsilent.json)
-  - `unquantized_val.json`: [Download](https://soloingshaique-files.shaique2384.workers.dev/unquantized_val.json)
-- **Token Files:**
-  - `train_tokens.txt`: [Download](https://soloingshaique-files.shaique2384.workers.dev/train_tokens.txt)
-  - `quantized_train_x_token.txt`: [Download](https://soloingshaique-files.shaique2384.workers.dev/quantized_train_x_token.txt)
-  - `unquantized_train_token.txt`: [Download](https://soloingshaique-files.shaique2384.workers.dev/unquantized_train_token.txt)
-  - `val_tokens.txt`: [Download](https://soloingshaique-files.shaique2384.workers.dev/val_tokens.txt)
-  - `quantized_val_x_token.txt`: [Download](https://soloingshaique-files.shaique2384.workers.dev/quantized_val_x_token.txt)
-  - `unquantized_val_token.txt`: [Download](https://soloingshaique-files.shaique2384.workers.dev/unquantized_val_token.txt)
+1. Start the GPU watcher in a terminal (tmux):
+```bash
+SOLO_BOT_BASE_DIR="/path/to/soloingShaique_gpt_model_UPDATED" \
+python live_solo_watcher.py
+```
+2. In REAPER (set to 120 BPM, 4/4):
+	• Track 1: Arm for MIDI recording (I_RECARM enabled) for the human solo input.
+	• Track 2: Load a software instrument (e.g., ReaSynth) to receive generated .mid responses.
+	• Load and select run and close reaper_trading_trigger.py via Actions → ReaScript.
+3. Press Record/Play from Measure 1: solo across Measures 1–6, pause/wrap up through the Measure 7–8 compute buffer, and hear the model answer on Track 2 at Measure 9.
 
-### Inference, MIDI Outputs & Logs
-- **JSON & Trigger Outputs:**
-  - `live_melody_out.json`: [Download](https://soloingshaique-files.shaique2384.workers.dev/live_melody_out.json)
-  - `live_melody_quantized.json`: [Download](https://soloingshaique-files.shaique2384.workers.dev/live_melody_quantized.json)
-  - `live_unquantized_out.json`: [Download](https://soloingshaique-files.shaique2384.workers.dev/live_unquantized_out.json)
-  - `unquantized_val_out.json`: [Download](https://soloingshaique-files.shaique2384.workers.dev/unquantized_val_out.json)
-  - `live_trade_trigger.json`: [Download](https://soloingshaique-files.shaique2384.workers.dev/live_trade_trigger.json)
-- **MIDI Outputs:**
-  - `live_response_out.mid`: [Download](https://soloingshaique-files.shaique2384.workers.dev/live_response_out.mid)
-  - `unquantized_val_out.mid`: [Download](https://soloingshaique-files.shaique2384.workers.dev/unquantized_val_out.mid)
-- **Training Logs:**
-  - `tmux_train_log.txt`: [Download](https://soloingshaique-files.shaique2384.workers.dev/tmux_train_log.txt)
-  - `tmux_unquantizer_25k_log.txt`: [Download](https://soloingshaique-files.shaique2384.workers.dev/tmux_unquantizer_25k_log.txt)
+## **Hosted Google Drive Artifacts**
+
+All large files are available in the [Google Drive Archive](https://drive.google.com/drive/folders/1Bql5U7FHLZCbUVh6wDdh0LZ1XJRRoKCa?usp=sharing):
+- Model Checkpoint: `solo_bot_c_8m_2buf_v2.pt` (364.3 MB, sdpa_dur_v2 weights)
+- Datasets & Reference MIDI: `train.json` (282.1 MB), `train_raw.json` (202.2 MB), `train.midi` (388 KB), `val.json` (29.6 MB), `val_raw.json` (21.2 MB), `val.midi` (45 KB)
+- Scripts & Logs:
+  ```
+  train_session_100k.txt, train_melody_generator_from_quantized_midi.py,
+  trained_melody_generator_from_quantized_midi.py,
+  export_melody_generator_tokens.py,
+  live_solo_watcher.py,
+  reaper_trading_trigger.py,
+  json_to_midi.py,
+  val_midi_to_json.py,
+  val_json_to_midi.py,
+  solo_stem_to_midi_quantizedORunquantized_120BPM.py
+  ```
