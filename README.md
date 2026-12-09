@@ -1,6 +1,6 @@
-# `codeFolio2384`
-
-Algorithmic composition scripts in Python (`music21`), sonic-to-spatial parametric architecture and `Gem` audiovisual pipelines (`brickDance-under_a_paper_sun`, Pure Data / PlugData, Rhino/Grasshopper, Blender, and Practical-RIFE), neural sequence modeling pipelines for solo guitar improvisation, and LACM recital/composition works by **Md Shaique Ali**.
+# `codeFolio2384` 
+## For The Latest 'Folio' Visit **[codeFolio2384-commit-15th-december](https://github.com/shaique2384/codeFolio2384-commit-15th-december)**
+Algorithmic composition scripts in Python (`music21`), sonic-to-spatial parametric architecture and `Gem` audiovisual pipelines (`brickDance-under_a_paper_Sun`, Pure Data / PlugData, Rhino/Grasshopper, Blender, and Practical-RIFE), neural sequence modeling pipelines for solo guitar improvisation (with musicological & ethnomusicological analysis scope), and LACM recital/composition works by **Md Shaique Ali**.
 
 This portfolio explores how structured musical constraints, formal grammars, real-time signal/data routing, parametric geometry, and deep learning generate evolving harmonic, rhythmic, spatial, and textural behavior across symbolic, DSP, CAD/3D, neural, and live ensemble environments.
 
@@ -9,29 +9,35 @@ This portfolio explores how structured musical constraints, formal grammars, rea
 - **[Performance Playlist - Advanced Ensemble](https://youtube.com/playlist?list=PLv7f22l4IHykepNaEAEscX0UkgZU8gNF1&si=yz1wqL_-0rjitumz)** *(2025 | 4 Videos (YouTube Playlist) | Guitar & Ensemble)* — Live ensemble performances from LACM.
 
 > **Datasets, Feature JSONs, Trained Weights & Media Archives (Google Drive & Cloudflare R2)**  
-> Large `.blend` scenes, rendered videos, feature JSONs, token datasets, and PyTorch model checkpoints are hosted in the shared Google Drive folders:  
-> - **`brickDance-under_a_paper_sun` Archive:** [Google Drive (`brickDance`)](https://drive.google.com/drive/folders/1hiSFdRP_ZRSPaefxMr3zCnd-IpLD869F?usp=drive_link)  
+> Large `.blend` scenes, rendered videos, feature JSONs, token datasets, PyTorch model checkpoints, and session media—including **>100 MB** Google Drive items such as `solo_bot_c_8m_2buf_v2.pt` (364.3 MB), `train.json` (282.1 MB), `train_raw.json` (202.2 MB), and `reaper_sessions/Media/C Major Pad [hhPX4n8rPIU].wav` (659.2 MB)—are hosted in the shared Google Drive folders:  
+> - **`brickDance-under_a_paper_Sun` Archive:** [Google Drive (`brickDance`)](https://drive.google.com/drive/folders/1hiSFdRP_ZRSPaefxMr3zCnd-IpLD869F?usp=drive_link)  
 > - **`soloingShaique_gpt_model_UPDATED` Archive:** [Google Drive (`soloingShaique`)](https://drive.google.com/drive/folders/1Bql5U7FHLZCbUVh6wDdh0LZ1XJRRoKCa?usp=sharing)  
 >  
-> Select feature JSONs, token datasets, and model checkpoints are also mirrored on Cloudflare R2 (`soloingshaique-files`) via `https://soloingshaique-files.shaique2384.workers.dev/<object_name>` (with `Last-Modified` and `ETag` stripped and `Content-Disposition: attachment`). See [`brickDance-under_a_paper_sun/README.md`](brickDance-under_a_paper_sun/README.md), [`soloingShaique_gpt_model/README.md`](soloingShaique_gpt_model/README.md), and [`soloingShaique_gpt_model_UPDATED/README.md`](soloingShaique_gpt_model_UPDATED/README.md) for details.  
+> Select feature JSONs, token datasets, and model checkpoints are also mirrored on Cloudflare R2 (`soloingshaique-files`) via `https://soloingshaique-files.shaique2384.workers.dev/<object_name>` (with `Last-Modified` and `ETag` stripped and `Content-Disposition: attachment`). See [`brickDance-under_a_paper_Sun/README.md`](brickDance-under_a_paper_Sun/README.md), [`soloingShaique_gpt_model/README.md`](soloingShaique_gpt_model/README.md), and [`soloingShaique_gpt_model_UPDATED/README.md`](soloingShaique_gpt_model_UPDATED/README.md) for details.  
 > **Privacy Note:** Raw 48 kHz audio stems (`train.wav` and `val.wav`) are **not** hosted publicly to protect underlying recordings and royalty rights.
 
 ## Repository Structure
 
-### `brickDance-under_a_paper_sun/` — Sonic-to-Spatial Parametric Architecture Pipeline
-See [`brickDance-under_a_paper_sun/README.md`](brickDance-under_a_paper_sun/README.md) for full architecture and benchmark details (*"BRICK-DANCE under a PAPER-SUN!"*, paired with a *Pantheon* (2022)-inspired soundtrack and `paperCaeneus.pd` Gem paper-sky visuals) and [Google Drive (`brickDance`)](https://drive.google.com/drive/folders/1hiSFdRP_ZRSPaefxMr3zCnd-IpLD869F?usp=drive_link) for scene binaries and media:
+### `brickDance-under_a_paper_Sun/` — Sonic-to-Spatial Parametric Architecture Pipeline
+See [`brickDance-under_a_paper_Sun/README.md`](brickDance-under_a_paper_Sun/README.md) for full architecture and benchmark details (*"BRICK-DANCE under a PAPER-SUN!"*, paired with a *Pantheon* (2022)-inspired soundtrack and `paperCaeneus.pd` Gem paper-sky visuals) and [Google Drive (`brickDance`)](https://drive.google.com/drive/folders/1hiSFdRP_ZRSPaefxMr3zCnd-IpLD869F?usp=drive_link) for scene binaries and media:
 - **`01_pd_stereo_array_sender.pd`** — Pure Data / PlugData stereo-array sender exporting left/right channel buffers via `[tabwrite~]` and `[netsend]` over sockets `9001` and `9003` (128 floats per channel).
 - **`02_pd_to_json_bridge.py`** — Python listener and serializer writing left and right 128-float channel JSON state files for frame-synchronous evaluation.
 - **`03a_gh_pd_to_py_receiver.py`**, **`03b_gh_json_to_geometry.py`**, **`03c_gh_wine_obj_exporter.py`**, & **`04_brickDance_parametric_wall.gh`** — Rhino 9 / Grasshopper (`#! python 3`) dual-channel (`'L'` and `'R'`) vector motion, contour/frame mapping, mesh assembly, and Linux/Wine-compatible `.obj` frame exporter.
 - **`05_blender_frame_updater.py`** & **`brickDance.blender.py`** — Blender `bpy` frame handlers (`frame_change_pre`, `render_init`, `render_pre`) hot-swapping `.obj` geometry onto `wall_frame_0001` while preserving `BrickWall_Mat`, sky/paper visuals, and ground scatter elements for Cycles + NVIDIA OptiX rendering and **Practical-RIFE** (PyTorch/CUDA) frame interpolation.
-- **Companion Artifacts:** [`brickDance_gh_architecture.png`](brickDance-under_a_paper_sun/brickDance_gh_architecture.png), `brickDance.blend`, `brickDance.blend1`, and `brickDance-under_a_paper_Sun.mp4`.
+- **Companion Artifacts:** [`brickDance_gh_architecture.png`](brickDance-under_a_paper_Sun/brickDance_gh_architecture.png), `brickDance.blend`, `brickDance.blend1`, and `brickDance-under_a_paper_Sun.mp4`.
 
 ### `soloingShaique_gpt_model/`
-Two-stage 48 kHz mono solo guitar feature extraction, GPT-style sequence generation, and real-time DAW solo trading pipeline (see [`soloingShaique_gpt_model/README.md`](soloingShaique_gpt_model/README.md), and [Google Drive (`soloingShaique_gpt_model`)](https://drive.google.com/drive/folders/1Bql5U7FHLZCbUVh6wDdh0LZ1XJRRoKCa?usp=sharing)):
+Two-stage 48 kHz mono solo guitar feature extraction, GPT-style sequence generation, and real-time DAW solo trading pipeline (see [`soloingShaique_gpt_model/README.md`](soloingShaique_gpt_model/README.md) and [Google Drive (`soloingShaique`)](https://drive.google.com/drive/folders/1Bql5U7FHLZCbUVh6wDdh0LZ1XJRRoKCa?usp=sharing)):
 - **`solo_stem_to_midi_quantized&unquantized_120BPM.py`** — Wiener–Khinchin autocorrelation pitch estimation (`freq_hz`, `midi_float`, `midi_note`) and RFFT band amplitude (`pitch_db`, `amp_128`) at a 10 ms hop, supporting both unquantized and 120 BPM grid-quantized output.
 - **`train_melody_generator_from_quantized_midi.py`**, **`.ipynb`**, **`trained_melody_generator_from_quantized_midi.py`**, & **`export_melody_generator_tokens.py`** — Stage 1 quantized melody GPT (`sdpa_dur_v2`) training, inference, and token export.
 - **`train_unquantized_from_quantized.py`**, **`.ipynb`**, **`trained_unquantized_from_quantized.py`**, & **`export_unquantize_from_quantize_tokens.py`** — Stage 2 expressive timing and dynamics unquantization pipeline.
 - **`json_to_midi.py`**, **`val_midi_to_json.py`**, **`val_json_to_midi.py`**, **`live_solo_watcher.py`**, & **`reaper_trading_trigger.py`** — Real-time inference watcher, JSON/MIDI conversion utilities, validation artifacts (`train.midi`, `val.midi`, `val.json`, `val_raw.json`), and REAPER DAW integration for automated call-and-response solo trading.
+
+### `soloingShaique_gpt_model_UPDATED/`
+Updated 24-measure live WAV-seeded REAPER trading pipeline, growing-WAV PCM fallback, 5-cycle demo/renders, and musicological/ethnomusicological motif-analysis scope (see [`soloingShaique_gpt_model_UPDATED/README.md`](soloingShaique_gpt_model_UPDATED/README.md)):
+- **`solo_stem_to_midi_quantizedORunquantized_120BPM.py`** — 48 kHz mono feature extractor feeding both live WAV seed extraction and unquantized pitch/micro-timing analysis.
+- **`live_solo_watcher.py`**, **`reaper_trading_trigger.py`**, & **`build_reaper_project.py`** — Largest-overlap Track 1 WAV resolution, raw PCM fallback for unclosed headers, `val_nonsilent.json` fallback seed, and Track 2 insertion at Measure 17.
+- **Session & Verification Artifacts:** `reaper_sessions/solo_bot_live.RPP`, `soloingShaique_gpt_model_UPDATED_demo.mp4` (78.5 MB), and `reaper_sessions/Media/Renders/solo_bot_render_1.wav`–`solo_bot_render_5.wav`.
 
 ### `python_projects/`
 See [`python_projects/README.md`](python_projects/README.md) for full details:
@@ -52,10 +58,10 @@ See [`pure_data_projects/README.md`](pure_data_projects/README.md) for full deta
 See [`LACM_projects/README.md`](LACM_projects/README.md) for full details:
 - **`MMus Thesis, Md Shaique Ali.pdf`** — Master of Music thesis document.
 - **`First_Year_Recital_Charts/`** — Performance charts and rearrangements (*"Litha - Chick Corea.pdf"*, *"Sitting on Top Of The World"*, *"Take Five - Dave Brubeck"*).
-- **`Thesis_Recital_Charts/`** — Seven jazz-fusion charts prepared for my M.Mus. thesis recital (*"1. 500_Miles_High shaique Final.pdf"*, *"2. Birds of Fire Final.pdf"*, *"3. Proto Cosmos Lead Sheet.pdf"*, *"4. Flamenco Sketches.pdf"*, *"5. Nardis Final.pdf"*, *"6. Every Body_s Party Final.pdf"*, *"7. Bright Size Life.pdf"*).
+- **`Thesis_Recital_Charts/`** — Four jazz-fusion charts currently in the folder (*"1. 500_Miles_High shaique Final.pdf"*, *"2. Birds of Fire Final.pdf"*, *"5. Nardis Final.pdf"*, *"6. Every Body_s Party Final.pdf"*).
 - **`heNamaji_Mitch_Forman_on_piano/`** — Rearrangement lead sheet (`He_Namaji_Lead_Sheet.pdf`), WAV mix (`He_Namaji_rearrange.wav`), and performance video (`heNamaji.mp4`) of Kazi Nazrul Islam's *"He Namaji"*, featuring **Mitchell Forman** on piano.
 - **`voyager2_maidenVoyage_implementation_project/`** — Original 56-measure quartet composition (*Voyager 2 — Event Horizon*, `voyager2.pdf`, `voyager2.mp3`, `voyager2.mp4`) inspired by Herbie Hancock's *"Maiden Voyage"*.
-- **`String_Quartet_in_F_Lydian/`** — Original 16-measure contrapuntal string quartet score (`String Quartet in F Lydian.pdf`, `.musicxml`, `.mp3`).
+- **`String_Quartet_in_F_Lydian/`** — Original 16-measure contrapuntal string quartet score (`String_Quartet_in_F_Lydian.pdf`, `String_Quartet_in_F_Lydian.mp3`, `String_Quartet_in_F_Lydian.mp4`).
 
 ## Tools & Environment
 - **Python & ML / Audio / Video:** `music21`, `mido`, `NumPy`, `SciPy`, `SoundFile`, `PyTorch`, `Practical-RIFE`, `FFmpeg`, Jupyter Notebook, MuseScore, REAPER ReaScript
