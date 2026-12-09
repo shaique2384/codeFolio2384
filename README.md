@@ -22,10 +22,10 @@ Two-stage 48 kHz mono solo guitar feature extraction, GPT-style sequence generat
 - **`0.code'Folio.ipynb`** — Notebook documentation and walkthrough of the algorithmic composition studies.
 - **`1.soloingCorea.py`** — Jazz-fusion-inspired algorithmic study in `music21` featuring constrained melodic random walks with non-repeating rests, `C2`–`C4` harmonic voicings, and four-bar minor-third (`m3`) modulations.
   - Rendered score: [`1.soloing_corea-time_from_epoch.pdf`](python_projects/1.soloing_corea-time_from_epoch.pdf)
-  - Rendered audio: [`1.soloing_corea-time_from_epoch.wav`](python_projects/1.soloing_corea-time_from_epoch.wav)
+
 - **`2.aestheticsOfThrift.py`** — L-system composition study in `music21` drawing on Catherine Dee's *"aesthetic of thrift"* in landscape design. Uses context-free and context-sensitive rewrite rules to pair a `C4`–`C7` melody (with 16th-note chromatic embellishments) against strictly diatonic `C`-major four-note closed chord cells in `C2`–`C4` across eight `4/4` measures.
   - Rendered score: [`2.aesthetics_of_thrift-time_from_epoch.pdf`](python_projects/2.aesthetics_of_thrift-time_from_epoch.pdf)
-  - Rendered audio: [`2.aesthetics_of_thrift-time_from_epoch.wav`](python_projects/2.aesthetics_of_thrift-time_from_epoch.wav)
+
 
 ### `pure_data_projects/`
 - **`pantheon57.pd`** & [`pantheon57.pdf`](pure_data_projects/pantheon57.pdf) — Pure Data / PlugData composition and synthesis patch examining multi-cycle structure and signal/patch routing.
