@@ -6,7 +6,7 @@ import time
 import numpy as np
 import soundfile as sf
 
-#### 1. GLOBAL PARAMETERS
+## 1. GLOBAL PARAMETERS
 # 1. CONFIGURATION FOR 120 BPM GRID-ALIGNED MELODY EXTRACTION (48KHZ MONO, KEY C)
 BPM = 120.0
 SECONDS_PER_BEAT = 60.0 / BPM
@@ -40,7 +40,7 @@ GRID_SUBDIVISIONS_32ND = 8
 SUPPORTED_SUBDIVISIONS = (GRID_SUBDIVISIONS_16TH, GRID_SUBDIVISIONS_32ND)
 DEFAULT_QUANTIZE_SUBDIVISIONS = GRID_SUBDIVISIONS_32ND
 
-#### 2. PITCH, AMPLITUDE & 16M TRADING WINDOW HELPERS
+## 2. PITCH, AMPLITUDE & 16M TRADING WINDOW HELPERS
 def freq_to_midi(freq_hz):
     """Convert frequency in Hz to continuous MIDI note number (A4 = 440 Hz -> MIDI 69)."""
     if freq_hz is None or freq_hz <= 0:
@@ -294,7 +294,7 @@ def extract_frame_pitch_and_amp_128(
     )
 
 
-#### 3. STREAMING WAV -> JSON EXTRACTION (TRAIN.WAV & VAL.WAV)
+## 3. STREAMING WAV -> JSON EXTRACTION (TRAIN.WAV & VAL.WAV)
 def extract_wav_to_json(
     wav_path: str,
     out_json_path: str,
