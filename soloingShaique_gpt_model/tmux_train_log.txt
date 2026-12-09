@@ -1,0 +1,178 @@
+(cuda) shaique2384@collectionofglasswalls:/mnt/music/PHD_Prep/github/cogW
+ALLs2384/Python_Testing/soloing_Shaique/model-area$ PYTORCH_CUDA_ALLOC_CO
+NF=expandable_segments:True \
+python train_melody_generator_from_quantized_midi.py \
+  -train_tokens train_tokens.txt \
+  -val_tokens val_tokens.txt \
+  -ckpt solo_bot_c_8m_2buf.pt \
+  -batch_size 64 \
+  -block_size 128 \
+  -max_iters 25000 \
+  -max_hours 2.0 \
+  -eval_every 1000 \
+  -save_every 2500 \
+  -log_every_mins 5.0
+Device: cuda | Key: C | Cycle: 16m | Solo: 8m (32q) | Analysis: 6m (24q)
++ Buffer: 2m (8q) | Playback: 8m (32q) | AMP: True (torch.bfloat16) | bat
+ch_size: 64 | block_size: 128 | model: 10L/8H/512D | cap: 2.00h | progres
+s: every 5.0m
+Model parameters: 31.82M
+Loading model weights from 'solo_bot_c_8m_2buf.pt'...
+Loaded weights successfully (start_step=165, prior_elapsed=33.4s).
+step: 1000 | elapsed: 2.5m | train loss: 1.199 | val loss: 1.253
+[progress 5m] step: 1714/25000 (+1549 session) | elapsed: 5.0m | rem budg
+et: 115.0m (~35621 steps) | speed: 5.16 step/s | loss: 1.386
+step: 2000 | elapsed: 5.9m | train loss: 1.160 | val loss: 1.224
+Periodic checkpoint saved -> solo_bot_c_8m_2buf.pt (step 2500)
+step: 3000 | elapsed: 9.2m | train loss: 1.149 | val loss: 1.248
+[progress 5m] step: 3134/25000 (+2969 session) | elapsed: 10.0m | rem bud
+get: 110.0m (~31231 steps) | speed: 4.73 step/s | loss: 1.091
+step: 4000 | elapsed: 12.6m | train loss: 1.115 | val loss: 1.231
+[progress 5m] step: 4686/25000 (+4521 session) | elapsed: 15.0m | rem bud
+get: 105.0m (~32572 steps) | speed: 5.17 step/s | loss: 1.330
+Periodic checkpoint saved -> solo_bot_c_8m_2buf.pt (step 5000)
+step: 5000 | elapsed: 16.0m | train loss: 1.109 | val loss: 1.237
+step: 6000 | elapsed: 19.3m | train loss: 1.020 | val loss: 1.282
+[progress 5m] step: 6110/25000 (+5945 session) | elapsed: 20.0m | rem bud
+get: 100.0m (~28477 steps) | speed: 4.75 step/s | loss: 1.113
+step: 7000 | elapsed: 22.7m | train loss: 0.917 | val loss: 1.359
+Periodic checkpoint saved -> solo_bot_c_8m_2buf.pt (step 7500)
+[progress 5m] step: 7653/25000 (+7488 session) | elapsed: 25.0m | rem bud
+get: 95.0m (~29303 steps) | speed: 5.14 step/s | loss: 0.974
+step: 8000 | elapsed: 26.0m | train loss: 0.801 | val loss: 1.444
+step: 9000 | elapsed: 29.4m | train loss: 0.679 | val loss: 1.584
+[progress 5m] step: 9081/25000 (+8916 session) | elapsed: 30.0m | rem bud
+get: 90.0m (~25699 steps) | speed: 4.76 step/s | loss: 0.837
+Periodic checkpoint saved -> solo_bot_c_8m_2buf.pt (step 10000)
+step: 10000 | elapsed: 32.8m | train loss: 0.578 | val loss: 1.724
+[progress 5m] step: 10628/25000 (+10463 session) | elapsed: 35.0m | rem b
+udget: 85.0m (~26284 steps) | speed: 5.15 step/s | loss: 0.634
+step: 11000 | elapsed: 36.1m | train loss: 0.489 | val loss: 1.848
+step: 12000 | elapsed: 39.5m | train loss: 0.432 | val loss: 1.974
+[progress 5m] step: 12056/25000 (+11891 session) | elapsed: 40.0m | rem b
+udget: 80.0m (~22834 steps) | speed: 4.76 step/s | loss: 0.524
+Periodic checkpoint saved -> solo_bot_c_8m_2buf.pt (step 12500)
+step: 13000 | elapsed: 42.8m | train loss: 0.392 | val loss: 2.053
+[progress 5m] step: 13604/25000 (+13439 session) | elapsed: 45.0m | rem b
+udget: 75.0m (~23202 steps) | speed: 5.16 step/s | loss: 0.456
+step: 14000 | elapsed: 46.2m | train loss: 0.357 | val loss: 2.157
+Periodic checkpoint saved -> solo_bot_c_8m_2buf.pt (step 15000)
+step: 15000 | elapsed: 49.6m | train loss: 0.330 | val loss: 2.259
+[progress 5m] step: 15024/25000 (+14859 session) | elapsed: 50.0m | rem b
+udget: 70.0m (~19864 steps) | speed: 4.73 step/s | loss: 0.390
+step: 16000 | elapsed: 52.9m | train loss: 0.315 | val loss: 2.282
+[progress 5m] step: 16575/25000 (+16410 session) | elapsed: 55.0m | rem b
+udget: 65.0m (~20153 steps) | speed: 5.17 step/s | loss: 0.437
+step: 17000 | elapsed: 56.3m | train loss: 0.298 | val loss: 2.360
+Periodic checkpoint saved -> solo_bot_c_8m_2buf.pt (step 17500)
+step: 18000 | elapsed: 59.7m | train loss: 0.282 | val loss: 2.418
+[progress 5m] step: 18001/25000 (+17836 session) | elapsed: 60.0m | rem b
+udget: 60.0m (~17045 steps) | speed: 4.74 step/s | loss: 0.369
+step: 19000 | elapsed: 63.0m | train loss: 0.275 | val loss: 2.493
+[progress 5m] step: 19550/25000 (+19385 session) | elapsed: 65.0m | rem b
+udget: 55.0m (~17027 steps) | speed: 5.16 step/s | loss: 0.382
+Periodic checkpoint saved -> solo_bot_c_8m_2buf.pt (step 20000)
+step: 20000 | elapsed: 66.4m | train loss: 0.264 | val loss: 2.495
+step: 21000 | elapsed: 69.8m | train loss: 0.254 | val loss: 2.575
+[progress 5m] step: 21001/25000 (+20836 session) | elapsed: 70.1m | rem b
+udget: 49.9m (~14178 steps) | speed: 4.74 step/s | loss: 0.321
+step: 22000 | elapsed: 73.1m | train loss: 0.247 | val loss: 2.591
+Periodic checkpoint saved -> solo_bot_c_8m_2buf.pt (step 22500)
+[progress 5m] step: 22542/25000 (+22377 session) | elapsed: 75.1m | rem b
+udget: 44.9m (~13818 steps) | speed: 5.13 step/s | loss: 0.318
+step: 23000 | elapsed: 76.5m | train loss: 0.232 | val loss: 2.653
+step: 24000 | elapsed: 79.9m | train loss: 0.230 | val loss: 2.677
+[progress 5m] step: 24001/25000 (+23836 session) | elapsed: 80.2m | rem b
+udget: 39.8m (~11372 steps) | speed: 4.77 step/s | loss: 0.325
+Periodic checkpoint saved -> solo_bot_c_8m_2buf.pt (step 25000)
+Training session finished at step 25000 in 83.2m (total logged time: 83.8
+m).
+Generated tokens: KEY_C SOLO_8M_START BAR_START PITCH_50 VEL_68 REST_1 RE
+ST_1 PITCH_51 VEL_80 REST_1 REST_1 REST_1 REST_1 REST_1 PITCH_49 VEL_76 R
+EST_1 REST_1 REST_1 REST_1 PITCH_49 VEL_80 REST_1 REST_1 REST_1 PITCH_49
+VEL_80 REST_1 REST_1 PITCH_50 VEL_84 REST_1 REST_1 PITCH_50 VEL_80 PITCH_
+49 VEL_72 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1
+PITCH_60 VEL_96 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 R
+EST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST
+_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1
+REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 RES
+T_1 REST_1 PITCH_86 VEL_28 REST_1 REST_1 REST_1 REST_1 REST_1 REST_1 REST
+_1 REST_1 REST_1 REST_1 PITCH_49 VEL_80 PITCH_50 VEL_76 PITCH_50 VEL_76 P
+ITCH_50 VEL_80 PITCH_50 VEL_72 PITCH_50 VEL_76 PITCH_50 VEL_72 PITCH_50 V
+EL_76 REST_1 PITCH_64 VEL_84 PITCH_52 VEL_72 PITCH_52 VEL_68 PITCH_52 VEL
+_68 PITCH_52 VEL_64 PITCH_52 VEL_64 PITCH_52 VEL_72 PITCH_52 VEL_64 PITCH
+_52 VEL_68 PITCH_52 VEL_64 PITCH_52 VEL_72 PITCH_52 VEL_80 PITCH_52 VEL_8
+4 PITCH_52 VEL_84 PITCH_52 VEL_84 PITCH_52 VEL_84 PITCH_52 VEL_88 BAR_END
+ BAR_START PITCH_52 VEL_88 PITCH_52 VEL_88 PITCH_52 VEL_88 PITCH_52 VEL_8
+8 PITCH_53 VEL_88 PITCH_53 VEL_88 REST_1 PITCH_58 VEL_76 REST_1 REST_1 RE
+ST_1 REST_1 REST_1 REST_1 PITCH_53 VEL_96 PITCH_53 VEL_96 REST_1 REST_1 R
+EST_1 REST_1 REST_1 REST_1 REST_1 REST_1 PITCH_53 VEL_96 PITCH_53 VEL_96
+PITCH_53 VEL_96 PITCH_52 VEL_92 PITCH_52 VEL_92 PITCH_52 VEL_92 PITCH_52
+VEL_92 PITCH_52 VEL_92 PITCH_52 VEL_92 PITCH_52 VEL_96 PITCH_52 VEL_96 PI
+TCH_52 VEL_92 PITCH_52 VEL_92 PITCH_53 VEL_88 PITCH_53 VEL_88 REST_1 REST
+_1 REST_1 PITCH_53 VEL_92 PITCH_53 VEL_96 PITCH_53 VEL_96 PITCH_52 VEL_96
+ PITCH_52 VEL_96 PITCH_52 VEL_96 PITCH_52 VEL_96 PITCH_52 VEL_96 PITCH_52
+ VEL_100 PITCH_52 VEL_100 PITCH_52 VEL_100 PITCH_52 VEL_96 PITCH_52 VEL_9
+6 PITCH_52 VEL_92 PITCH_52 VEL_88 PITCH_51 VEL_84 PITCH_52 VEL_72 REST_1
+(cuda) shaique2384@collectionofglasswalls:/mnt/music/PHD_Prep/github/cogW
+ALLs2384/Python_Testing/soloing_Shaique/model-area$
+
+
+
+Device: cuda | Key: C | Solo: 8m (32q) | Analysis: 6m (24q) + Buffer: 2m (8q) | Playback: 8m (32q) | AMP: True (torch.bfloat16) | batch_size: 64 | block_size: 128 | model: 10L/8H/512D | dropout: 0.25 | cap: 2.35h | progress: every 5.0m
+Loading quantized features & unquantized human performance labels...
+Loaded in 5.44s | train tokens: 1,354,044 | val tokens: 143,630
+Unquantizer GPT parameters: 31.79M
+Loading model weights from 'unquantizer_c_8m_2buf.pt'...
+Loaded weights successfully (start_step=153, prior_elapsed=41.2s).
+step: 1000 | elapsed: 2.5m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 1759/25000 (+1606 session) | elapsed: 5.0m | rem budget: 136.0m (~43665 steps) | speed: 5.35 step/s | loss: 0.000
+step: 2000 | elapsed: 5.7m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 2501)
+step: 3000 | elapsed: 8.9m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 3300/25000 (+3147 session) | elapsed: 10.0m | rem budget: 131.0m (~40367 steps) | speed: 5.14 step/s | loss: 0.000
+step: 4000 | elapsed: 12.1m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 4903/25000 (+4750 session) | elapsed: 15.0m | rem budget: 126.0m (~40373 steps) | speed: 5.34 step/s | loss: 0.000
+step: 5000 | elapsed: 15.3m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 5001)
+step: 6000 | elapsed: 18.5m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 6443/25000 (+6290 session) | elapsed: 20.0m | rem budget: 121.0m (~37255 steps) | speed: 5.13 step/s | loss: 0.000
+step: 7000 | elapsed: 21.7m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 7501)
+step: 8000 | elapsed: 24.9m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 8001/25000 (+7848 session) | elapsed: 24.9m | rem budget: 116.1m (~35784 steps) | speed: 5.14 step/s | loss: 0.000
+step: 9000 | elapsed: 28.1m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 9602/25000 (+9449 session) | elapsed: 30.1m | rem budget: 110.9m (~35518 steps) | speed: 5.34 step/s | loss: 0.000
+step: 10000 | elapsed: 31.3m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 10001)
+step: 11000 | elapsed: 34.5m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 11142/25000 (+10989 session) | elapsed: 35.1m | rem budget: 105.9m (~32609 steps) | speed: 5.13 step/s | loss: 0.000
+step: 12000 | elapsed: 37.7m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 12501)
+[progress 5m] step: 12740/25000 (+12587 session) | elapsed: 40.1m | rem budget: 100.9m (~32249 steps) | speed: 5.33 step/s | loss: 0.000
+step: 13000 | elapsed: 40.9m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+step: 14000 | elapsed: 44.0m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 14283/25000 (+14130 session) | elapsed: 45.1m | rem budget: 95.9m (~29590 steps) | speed: 5.14 step/s | loss: 0.000
+step: 15000 | elapsed: 47.2m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 15001)
+[progress 5m] step: 15881/25000 (+15728 session) | elapsed: 50.1m | rem budget: 90.9m (~29059 steps) | speed: 5.33 step/s | loss: 0.000
+step: 16000 | elapsed: 50.4m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+step: 17000 | elapsed: 53.6m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 17423/25000 (+17270 session) | elapsed: 55.1m | rem budget: 85.9m (~26491 steps) | speed: 5.14 step/s | loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 17501)
+step: 18000 | elapsed: 56.8m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 18990/25000 (+18837 session) | elapsed: 60.1m | rem budget: 80.9m (~25349 steps) | speed: 5.22 step/s | loss: 0.000
+step: 19000 | elapsed: 60.1m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+step: 20000 | elapsed: 63.3m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 20001)
+[progress 5m] step: 20524/25000 (+20371 session) | elapsed: 65.1m | rem budget: 75.9m (~23281 steps) | speed: 5.11 step/s | loss: 0.000
+step: 21000 | elapsed: 66.5m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+step: 22000 | elapsed: 69.7m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 22066/25000 (+21913 session) | elapsed: 70.1m | rem budget: 70.9m (~21865 steps) | speed: 5.14 step/s | loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 22501)
+step: 23000 | elapsed: 72.9m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+[progress 5m] step: 23659/25000 (+23506 session) | elapsed: 75.1m | rem budget: 65.9m (~20990 steps) | speed: 5.31 step/s | loss: 0.000
+step: 24000 | elapsed: 76.1m | lr: 3.00e-04 | train loss: 0.000 | val loss: 0.000
+Final checkpoint saved -> unquantizer_c_8m_2buf.pt (step 25000, session 79.3m)
+Sample quantized input : KEY_C PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE
+Sample unquantized out : PITCH_77 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE

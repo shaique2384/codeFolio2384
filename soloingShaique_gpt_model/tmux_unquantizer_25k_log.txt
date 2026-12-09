@@ -1,0 +1,339 @@
+shaique2384@collectionofglasswalls:/mnt/music/PHD_Prep/github/cog
+WALLs2384/Python_Testing/soloing_Shaique/model-area$ tmux new -s
+train
+source /mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cud
+a/bin/activate
+cd /mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/soloing
+_Shaique/model-area
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+python train_unquantized_from_quantized.py \
+  -train_q_json train.json \
+  -val_q_json val.json \
+  -train_unq_json unquantized_train.json \
+  -val_unq_json unquantized_val.json \
+  -batch_size 64 \
+  -block_size 128 \
+  -dropout 0.25 \
+  -max_iters 25000 \
+  -max_hours 2.35 \
+  -eval_every 1000 \
+  -save_every 2500 \
+  -log_every_mins 5.0 \
+  -ckpt unquantizer_c_8m_2buf.pt
+duplicate session: train
+^CTraceback (most recent call last):
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/so
+loing_Shaique/model-area/train_unquantized_from_quantized.py", li
+ne 7, in <module>
+    import torch
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/__init__.py", line 505, in
+<module>
+    from torch._C import *  # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 466, in _lock_unlock
+_module
+KeyboardInterrupt
+
+(cuda) shaique2384@collectionofglasswalls:/mnt/music/PHD_Prep/git
+hub/cogWALLs2384/Python_Testing/soloing_Shaique/model-area$ ls
+ __pycache__
+ export_melody_generator_tokens.py
+ export_unquantize_from_quantize_tokens.py
+ solo_bot_c_8m_2buf.pt
+'solo_stem_to_midi_quantized&unquantized_120BPM.ipynb'
+'solo_stem_to_midi_quantized&unquantized_120BPM.py'
+ tmux_train_log.txt
+ train.json
+ train.wav
+ train_melody_generator_from_quantized_midi.ipynb
+ train_melody_generator_from_quantized_midi.py
+ train_tokens.txt
+ train_unquantized_from_quantized.ipynb
+ train_unquantized_from_quantized.py
+ trained_melody_generator_from_quantized_midi.py
+ trained_unquantized_from_quantized.py
+ unquantized_train.json
+ unquantized_val.json
+ val.json
+ val.wav
+ val_tokens.txt
+(cuda) shaique2384@collectionofglasswalls:/mnt/music/PHD_Prep/git
+hub/cogWALLs2384/Python_Testing/soloing_Shaique/model-area$ pytho
+n export_unquantize_from_quantize_tokens.py
+Exported 450597 paired frames -> unquantized_train_token.txt (135
+4044 tokens) & quantized_train_x_token.txt (1354044 tokens)
+Exported 47797 paired frames -> unquantized_val_token.txt (143630
+ tokens) & quantized_val_x_token.txt (143630 tokens)
+(cuda) shaique2384@collectionofglasswalls:/mnt/music/PHD_Prep/git
+hub/cogWALLs2384/Python_Testing/soloing_Shaique/model-area$ ls
+ __pycache__
+ export_melody_generator_tokens.py
+ export_unquantize_from_quantize_tokens.py
+ quantized_train_x_token.txt
+ quantized_val_x_token.txt
+ solo_bot_c_8m_2buf.pt
+'solo_stem_to_midi_quantized&unquantized_120BPM.ipynb'
+'solo_stem_to_midi_quantized&unquantized_120BPM.py'
+ tmux_train_log.txt
+ train.json
+ train.wav
+ train_melody_generator_from_quantized_midi.ipynb
+ train_melody_generator_from_quantized_midi.py
+ train_tokens.txt
+ train_unquantized_from_quantized.ipynb
+ train_unquantized_from_quantized.py
+ trained_melody_generator_from_quantized_midi.py
+ trained_unquantized_from_quantized.py
+ unquantized_train.json
+ unquantized_train_token.txt
+ unquantized_val.json
+ unquantized_val_token.txt
+ val.json
+ val.wav
+ val_tokens.txt
+(cuda) shaique2384@collectionofglasswalls:/mnt/music/PHD_Prep/git
+hub/cogWALLs2384/Python_Testing/soloing_Shaique/model-area$ PYTOR
+CH_CUDA_ALLOC_CONF=expandable_segments:True \
+python train_unquantized_from_quantized.py \
+  -train_q_json train.json \
+  -val_q_json val.json \
+  -train_unq_json unquantized_train.json \
+  -val_unq_json unquantized_val.json \
+  -batch_size 64 \
+  -block_size 128 \
+  -dropout 0.25 \
+  -max_iters 25000 \
+  -max_hours 2.35 \
+  -eval_every 1000 \
+  -save_every 2500 \
+  -log_every_mins 5.0 \
+  -ckpt unquantizer_c_8m_2buf.pt | tee -a tmux_train_log.txt
+^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^[[A^
+CTraceback (most recent call last):
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/so
+loing_Shaique/model-area/train_unquantized_from_quantized.py", li
+ne 511, in <module>
+    _, loss = model(xb, yb)
+              ~~~~~^^^^^^^^
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/module.py", line
+ 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/module.py", line
+ 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/so
+loing_Shaique/model-area/train_unquantized_from_quantized.py", li
+ne 394, in forward
+    x = self.blocks(x)
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/module.py", line
+ 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/module.py", line
+ 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/container.py", l
+ine 259, in forward
+    input = module(input)
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/module.py", line
+ 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/module.py", line
+ 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/so
+loing_Shaique/model-area/train_unquantized_from_quantized.py", li
+ne 365, in forward
+    x = x + self.sa(self.ln1(x))
+            ~~~~~~~^^^^^^^^^^^^^
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/module.py", line
+ 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/module.py", line
+ 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/so
+loing_Shaique/model-area/train_unquantized_from_quantized.py", li
+ne 333, in forward
+    out = torch.cat([h(x) for h in self.heads], dim=-1)
+                     ~^^^
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/module.py", line
+ 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/mnt/music/PHD_Prep/github/cogWALLs2384/Python_Testing/cu
+da/lib/python3.14/site-packages/torch/nn/modules/module.py", line
+ 1792, in _call_impl
+    forward_call = (self._slow_forward if torch._C._is_tracing()
+else self.forward)
+                                          ~~~~~~~~~~~~~~~~~~~~^^
+KeyboardInterrupt
+Exception ignored while flushing sys.stdout:
+BrokenPipeError: [Errno 32] Broken pipe
+
+(cuda) shaique2384@collectionofglasswalls:/mnt/music/PHD_Prep/git
+hub/cogWALLs2384/Python_Testing/soloing_Shaique/model-area$ PYTOR
+CH_CUDA_ALLOC_CONF=expandable_segments:True \
+python train_unquantized_from_quantized.py \
+  -train_q_json train.json \
+  -val_q_json val.json \
+  -train_unq_json unquantized_train.json \
+  -val_unq_json unquantized_val.json \
+  -batch_size 64 \
+  -block_size 128 \
+  -dropout 0.25 \
+  -max_iters 25000 \
+  -max_hours 2.35 \
+  -eval_every 1000 \
+  -save_every 2500 \
+  -log_every_mins 5.0 \
+  -ckpt unquantizer_c_8m_2buf.pt | tee -a tmux_train_log.txt
+^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[B^[[BDevice: c
+uda | Key: C | Solo: 8m (32q) | Analysis: 6m (24q) + Buffer: 2m (
+8q) | Playback: 8m (32q) | AMP: True (torch.bfloat16) | batch_siz
+e: 64 | block_size: 128 | model: 10L/8H/512D | dropout: 0.25 | ca
+p: 2.35h | progress: every 5.0m
+Loading quantized features & unquantized human performance labels
+...
+Loaded in 5.44s | train tokens: 1,354,044 | val tokens: 143,630
+Unquantizer GPT parameters: 31.79M
+Loading model weights from 'unquantizer_c_8m_2buf.pt'...
+Loaded weights successfully (start_step=153, prior_elapsed=41.2s)
+.
+step: 1000 | elapsed: 2.5m | lr: 3.00e-04 | train loss: 0.000 | v
+al loss: 0.000
+[progress 5m] step: 1759/25000 (+1606 session) | elapsed: 5.0m |
+rem budget: 136.0m (~43665 steps) | speed: 5.35 step/s | loss: 0.
+000
+step: 2000 | elapsed: 5.7m | lr: 3.00e-04 | train loss: 0.000 | v
+al loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 2501)
+step: 3000 | elapsed: 8.9m | lr: 3.00e-04 | train loss: 0.000 | v
+al loss: 0.000
+[progress 5m] step: 3300/25000 (+3147 session) | elapsed: 10.0m |
+ rem budget: 131.0m (~40367 steps) | speed: 5.14 step/s | loss: 0
+.000
+step: 4000 | elapsed: 12.1m | lr: 3.00e-04 | train loss: 0.000 |
+val loss: 0.000
+[progress 5m] step: 4903/25000 (+4750 session) | elapsed: 15.0m |
+ rem budget: 126.0m (~40373 steps) | speed: 5.34 step/s | loss: 0
+.000
+step: 5000 | elapsed: 15.3m | lr: 3.00e-04 | train loss: 0.000 |
+val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 5001)
+step: 6000 | elapsed: 18.5m | lr: 3.00e-04 | train loss: 0.000 |
+val loss: 0.000
+[progress 5m] step: 6443/25000 (+6290 session) | elapsed: 20.0m |
+ rem budget: 121.0m (~37255 steps) | speed: 5.13 step/s | loss: 0
+.000
+step: 7000 | elapsed: 21.7m | lr: 3.00e-04 | train loss: 0.000 |
+val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 7501)
+step: 8000 | elapsed: 24.9m | lr: 3.00e-04 | train loss: 0.000 |
+val loss: 0.000
+[progress 5m] step: 8001/25000 (+7848 session) | elapsed: 24.9m |
+ rem budget: 116.1m (~35784 steps) | speed: 5.14 step/s | loss: 0
+.000
+step: 9000 | elapsed: 28.1m | lr: 3.00e-04 | train loss: 0.000 |
+val loss: 0.000
+[progress 5m] step: 9602/25000 (+9449 session) | elapsed: 30.1m |
+ rem budget: 110.9m (~35518 steps) | speed: 5.34 step/s | loss: 0
+.000
+step: 10000 | elapsed: 31.3m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 10001
+)
+step: 11000 | elapsed: 34.5m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+[progress 5m] step: 11142/25000 (+10989 session) | elapsed: 35.1m
+ | rem budget: 105.9m (~32609 steps) | speed: 5.13 step/s | loss:
+ 0.000
+step: 12000 | elapsed: 37.7m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 12501
+)
+[progress 5m] step: 12740/25000 (+12587 session) | elapsed: 40.1m
+ | rem budget: 100.9m (~32249 steps) | speed: 5.33 step/s | loss:
+ 0.000
+step: 13000 | elapsed: 40.9m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+step: 14000 | elapsed: 44.0m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+[progress 5m] step: 14283/25000 (+14130 session) | elapsed: 45.1m
+ | rem budget: 95.9m (~29590 steps) | speed: 5.14 step/s | loss:
+0.000
+step: 15000 | elapsed: 47.2m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 15001
+)
+[progress 5m] step: 15881/25000 (+15728 session) | elapsed: 50.1m
+ | rem budget: 90.9m (~29059 steps) | speed: 5.33 step/s | loss:
+0.000
+step: 16000 | elapsed: 50.4m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+step: 17000 | elapsed: 53.6m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+[progress 5m] step: 17423/25000 (+17270 session) | elapsed: 55.1m
+ | rem budget: 85.9m (~26491 steps) | speed: 5.14 step/s | loss:
+0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 17501
+)
+step: 18000 | elapsed: 56.8m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+[progress 5m] step: 18990/25000 (+18837 session) | elapsed: 60.1m
+ | rem budget: 80.9m (~25349 steps) | speed: 5.22 step/s | loss:
+0.000
+step: 19000 | elapsed: 60.1m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+step: 20000 | elapsed: 63.3m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 20001
+)
+[progress 5m] step: 20524/25000 (+20371 session) | elapsed: 65.1m
+ | rem budget: 75.9m (~23281 steps) | speed: 5.11 step/s | loss:
+0.000
+step: 21000 | elapsed: 66.5m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+step: 22000 | elapsed: 69.7m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+[progress 5m] step: 22066/25000 (+21913 session) | elapsed: 70.1m
+ | rem budget: 70.9m (~21865 steps) | speed: 5.14 step/s | loss:
+0.000
+Periodic checkpoint saved -> unquantizer_c_8m_2buf.pt (step 22501
+)
+step: 23000 | elapsed: 72.9m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+[progress 5m] step: 23659/25000 (+23506 session) | elapsed: 75.1m
+ | rem budget: 65.9m (~20990 steps) | speed: 5.31 step/s | loss:
+0.000
+step: 24000 | elapsed: 76.1m | lr: 3.00e-04 | train loss: 0.000 |
+ val loss: 0.000
+Final checkpoint saved -> unquantizer_c_8m_2buf.pt (step 25000, s
+ession 79.3m)
+Sample quantized input : KEY_C PITCH_SILENCE VEL_0 <PAD> PITCH_SI
+LENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <
+PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SI
+LENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE VEL_0 <
+PAD> PITCH_SILENCE VEL_0 <PAD> PITCH_SILENCE
+Sample unquantized out : PITCH_77 PITCH_SILENCE VEL_0 OFF_16 PITC
+H_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE V
+EL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16
+ PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILE
+NCE VEL_0 OFF_16 PITCH_SILENCE VEL_0 OFF_16 PITCH_SILENCE
+(cuda) shaique2384@collectionofglasswalls:/mnt/music/PHD_Prep/git
+hub/cogWALLs2384/Python_Testing/soloing_Shaique/model-area$ pytho
+n export_tokens.py
